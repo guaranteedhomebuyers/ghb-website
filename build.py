@@ -108,7 +108,7 @@ def bar(home=True):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="logo" href="/" aria-label="Guaranteed Home Buyers, home"><span class="l1">Guaranteed</span><span class="l2">Home Buyers</span></a>
-  <nav class="bar__links" aria-label="Main"><a href="/#how">How it works</a><a href="/colorado/">Cities we buy in</a><a href="/#situations">Situations</a></nav>
+  <nav class="bar__links" aria-label="Main"><a href="/#how">How it works</a><a href="/colorado/">Cities we buy in</a><a href="/#situations">Situations</a><a href="/about/">About us</a></nav>
   <a class="bar__call" href="tel:{TEL}">{PHONE_SVG}<span class="num">{PHONE}</span></a>
   <a class="btn" href="{cta}">Get my cash offer</a>
 </header>'''
@@ -157,7 +157,7 @@ def footer():
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__grid">
     <div><strong>Guaranteed Home Buyers</strong><br>{STREET}, Denver, CO<br><a href="tel:{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-    <div><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a></div>
+    <div><a href="/about/">About us</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a></div>
   </div>
   <p>Backed by the Power of Equity Colorado Real Estate. © 2026 Guaranteed Home Buyers.</p>
   <p class="demo">Photos: public domain, Wikimedia Commons.</p>
@@ -400,6 +400,55 @@ def index_page():
                 "Guaranteed Home Buyers buys houses for cash all over Colorado: Denver, Aurora, Colorado Springs, Fort Collins, Pueblo, Grand Junction and more.",
                 "/colorado/", schema) + body
 
+# ---------- about ----------
+# Words come from Kevin's own old site (About and FAQ pages, read 2026-12-03).
+# STORY and the team photo are added once Kevin sends them (access guide part 7).
+STORY = []          # paragraphs of Kevin's own story, after he approves them
+TEAM_PHOTO = "assets/team.webp"   # shown only when the file exists
+
+def about_page():
+    schema = business([{"@type": "State", "name": "Colorado"}])
+    photo = ""
+    if (ROOT / TEAM_PHOTO).exists():
+        photo = f'<figure class="aboutphoto"><img src="/{TEAM_PHOTO}" alt="The Guaranteed Home Buyers team" width="720" height="540" loading="lazy"></figure>'
+    story = ""
+    if STORY:
+        story = '<section class="sec"><div class="wrap aboutgrid"><div><h2 class="h2">How we started</h2>' + "".join(f"<p>{esc(t)}</p>" for t in STORY) + f"</div>{photo}</div></section>"
+        photo = ""
+    steps = [("Tell us about the house", f"Fill in the form or call {PHONE}."),
+             ("We talk and walk the house", "We call you to hear about your situation. Then we walk through the house with you, look at its condition and check what similar homes nearby sold for."),
+             ("You get a fair cash offer", "It's 100% your decision. No pressure, and no obligation."),
+             ("Close on your timeline", "With a clear title we can close in as little as 10 days. If there's a lien or another issue on the title, it can take longer.")]
+    steplist = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in steps)
+    body = f'''<body class="plain">
+{bar(False)}
+<main id="main">
+<section class="cityhero"><div class="wrap" style="grid-template-columns:1fr">
+  <div><p class="crumbs"><a href="/">Home</a> / About us</p>
+  <h1>About Guaranteed Home Buyers</h1>
+  <p>We're locally owned and operated, with an office in downtown Denver. We buy houses all over Colorado and pay cash.</p></div>
+</div></section>
+<section class="sec"><div class="wrap{' aboutgrid' if photo else ''}">
+  <div><h2 class="h2">An honest, fair offer</h2>
+  <p>We built the way we buy around one thing: an offer that's honest and fair. We care about integrity, about not wasting your time, and about getting you a good result.</p>
+  <p>We're professional home buyers, so we don't list your house. We buy it ourselves. After that we may fix it up and sell it again.</p></div>
+  {photo}
+</div></section>
+{story}
+<section class="sec aboutsteps"><div class="wrap">
+  <h2 class="h2">How we make an offer</h2>
+  <ol class="steplist">{steplist}</ol>
+</div></section>
+<section class="close"><div class="wrap close__grid">
+  <div><h2 class="h2">Tell us about your house.</h2><p class="lead">Or call us at <a href="tel:{TEL}">{PHONE}</a>. Our office is at {STREET}, Denver.</p></div>
+  {offer_form()}
+</div>{footer()}</section>
+</main>
+{TAIL}'''
+    return head("About Us | Guaranteed Home Buyers, Colorado Cash Home Buyers",
+                "Guaranteed Home Buyers is a locally owned cash home buyer in Denver. We buy houses all over Colorado with an honest, fair offer.",
+                "/about/", schema) + body
+
 def main():
     OUT.mkdir(exist_ok=True)
     for item in OUT.iterdir():  # keep the Vercel link between builds
@@ -412,7 +461,8 @@ def main():
     shutil.copy(ROOT / "src/site.js", OUT / "site.js")
     (OUT / "index.html").write_text(home())
     (OUT / "colorado").mkdir(); (OUT / "colorado/index.html").write_text(index_page())
-    urls = ["/", "/colorado/"]
+    (OUT / "about").mkdir(); (OUT / "about/index.html").write_text(about_page())
+    urls = ["/", "/about/", "/colorado/"]
     for c in CITIES:
         d = OUT / slug(c[0]); d.mkdir()
         (d / "index.html").write_text(city_page(c))
