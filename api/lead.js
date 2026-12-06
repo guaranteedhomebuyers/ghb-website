@@ -4,6 +4,8 @@
 // (trigger: contact tag "website lead").
 
 const GHL = 'https://services.leadconnectorhq.com';
+const PIPELINE_ID = 'h064JAYTWySGfUKx1YHN'; // Marketing Pipeline
+const STAGE_NEW_LEAD = '268bc4d2-72f1-4cdd-8bd1-dca7de9738f9'; // New Lead
 
 function clean(v, max) {
   return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
@@ -90,6 +92,24 @@ module.exports = async function handler(req, res) {
       ].join('\n');
       await fetch(GHL + '/contacts/' + id + '/notes', { method: 'POST', headers, body: JSON.stringify({ body }) })
         .catch((e) => console.error('lead: note failed', e && e.message));
+
+      // A deal in Kevin's "Marketing Pipeline", stage "New Lead". The IDs are not secret.
+      // A repeat lead with an open deal already is left alone (GHL refuses the duplicate).
+      await fetch(GHL + '/opportunities/', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          locationId,
+          pipelineId: PIPELINE_ID,
+          pipelineStageId: STAGE_NEW_LEAD,
+          contactId: id,
+          name: lead.name + ' · ' + lead.address,
+          status: 'open',
+          source: 'Website',
+        }),
+      })
+        .then(async (r) => { if (!r.ok) console.error('lead: opportunity failed', r.status, (await r.text()).slice(0, 300)); })
+        .catch((e) => console.error('lead: opportunity failed', e && e.message));
     }
 
     return res.status(200).json({ ok: true });
