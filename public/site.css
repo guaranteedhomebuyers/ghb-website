@@ -314,3 +314,5 @@ fieldset.f { border: 0; padding: 0; margin: 0; }
 /* Pinned sections: same height the engine sets, but from the first paint, so the page does not jump. */
 [data-sc-act="pin"][data-sc-span="2.1"] { height: 210vh; }
 [data-sc-act="pin"][data-sc-span="3.3"] { height: 330vh; }
+[data-sc-act="pin"][data-sc-span="1.7"] { height: 170vh; }
+[data-sc-act="pin"] > [data-sc-stage] { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
