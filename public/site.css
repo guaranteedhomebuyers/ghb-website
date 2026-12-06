@@ -311,3 +311,6 @@ fieldset.f { border: 0; padding: 0; margin: 0; }
   .hero__back { background-image: url(/assets/skyline-s.webp); }
   .cityhero::before { background-image: url(/assets/frontrange-s.webp); }
 }
+/* Pinned sections: same height the engine sets, but from the first paint, so the page does not jump. */
+[data-sc-act="pin"][data-sc-span="2.1"] { height: 210vh; }
+[data-sc-act="pin"][data-sc-span="3.3"] { height: 330vh; }
