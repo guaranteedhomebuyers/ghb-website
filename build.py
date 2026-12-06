@@ -156,7 +156,7 @@ def offer_form(title="Get my cash offer", city=None):
 def footer():
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__grid">
-    <div><strong>Guaranteed Home Buyers</strong><br>{STREET}, Denver, CO<br><a href="tel:{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><strong>Guaranteed Home Buyers</strong><br>{STREET}, Denver, CO 80202<br><a href="tel:{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
     <div><a href="/about/">About us</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a></div>
   </div>
   <p>Backed by the Power of Equity Colorado Real Estate. © 2026 Guaranteed Home Buyers.</p>
@@ -185,7 +185,7 @@ def business(area):
             "description": "Cash home buyer. We buy houses as is all over Colorado.",
             "url": SITE + "/", "telephone": "+1-720-352-0848", "email": EMAIL, "image": SITE + "/assets/skyline.webp",
             "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": "Denver",
-                         "addressRegion": "CO", "addressCountry": "US"},
+                         "addressRegion": "CO", "postalCode": "80202", "addressCountry": "US"},
             "areaServed": area}
 
 TAIL = '<script src="/scrollcraft.js"></script><script>ScrollCraft.mount(document.body);</script><script src="/site.js"></script>\n</body></html>'
@@ -301,7 +301,7 @@ def home():
       <p class="kicker" style="color:#FFD36B">No obligation</p>
       <h2 class="h2">Take the stress out of selling your home.</h2>
       <p class="lead">Tell us about the house. Your cash offer comes within 24 hours, and you decide what happens next.</p>
-      <div class="close__call"><span>Rather talk?</span><a class="big" href="tel:{TEL}">{PHONE}</a><span>{STREET}, Denver, CO</span></div>
+      <div class="close__call"><span>Rather talk?</span><a class="big" href="tel:{TEL}">{PHONE}</a><span>{STREET}, Denver, CO 80202</span></div>
     </div>
     {offer_form()}
   </div>
