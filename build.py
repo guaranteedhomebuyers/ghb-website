@@ -403,17 +403,24 @@ def index_page():
 # ---------- about ----------
 # Words come from Kevin's own old site (About and FAQ pages, read 2026-12-03).
 # STORY and the team photo are added once Kevin sends them (access guide part 7).
-STORY = []          # paragraphs of Kevin's own story, after he approves them
-TEAM_PHOTO = "assets/team.webp"   # shown only when the file exists
+# Kevin's own bio, pasted by him in the Upwork chat 2026-12-04. Only typos fixed.
+STORY = [
+    "Growing up in Aurora, Colorado, Kevin knows the Denver metropolitan area very well. His clients describe him as honest, passionate and sincere.",
+    "Kevin understands the importance of education. After serving four years as an Infantry Medic in the United States Army National Guard, he earned a bachelor's degree in Exercise Science at Towson University in Maryland. He came back to Colorado and began his career as an educator, teaching middle and high school science and physical education. He coached several sports and was an Athletic Director at the middle school level. His advanced degree from the University of Denver, in Education Administration and Policy Studies, made him part of the administrative team as a middle and high school Dean of Students.",
+    "He began his real estate career in 2016, and he is not your traditional buyer's or seller's agent. He mainly works with homeowners who want to sell an inherited, divorce, distressed or foreclosure property that is not listed on the Multiple Listing Service (MLS). He also helps investors find properties that sellers have not listed on the MLS, to fix and flip.",
+    "Kevin is a certified Seller Representative Specialist (SRS) and applies its Code of Ethics and Standards to every transaction. His Short Sales and Foreclosure Resource (SFR) certification lets him guide homeowners through the foreclosure process.",
+    "With his years in education and in real estate, Kevin has the knowledge to give you the information you need to sell your property with confidence and peace of mind.",
+]
+TEAM_PHOTO = "assets/kevin.webp"   # Kevin's headshot from his Drive folder, shown only when the file exists
 
 def about_page():
     schema = business([{"@type": "State", "name": "Colorado"}])
     photo = ""
     if (ROOT / TEAM_PHOTO).exists():
-        photo = f'<figure class="aboutphoto"><img src="/{TEAM_PHOTO}" alt="The Guaranteed Home Buyers team" width="720" height="540" loading="lazy"></figure>'
+        photo = f'<figure class="aboutphoto"><img src="/{TEAM_PHOTO}" alt="Kevin Green, owner of Guaranteed Home Buyers" width="588" height="588" loading="lazy"><figcaption>Kevin Green, owner</figcaption></figure>'
     story = ""
     if STORY:
-        story = '<section class="sec"><div class="wrap aboutgrid"><div><h2 class="h2">How we started</h2>' + "".join(f"<p>{esc(t)}</p>" for t in STORY) + f"</div>{photo}</div></section>"
+        story = '<section class="sec sec--story"><div class="wrap aboutgrid aboutgrid--story"><div><h2 class="h2">Meet Kevin Green</h2>' + "".join(f"<p>{esc(t)}</p>" for t in STORY) + f"</div>{photo}</div></section>"
         photo = ""
     steps = [("Tell us about the house", f"Fill in the form or call {PHONE}."),
              ("We talk and walk the house", "We call you to hear about your situation. Then we walk through the house with you, look at its condition and check what similar homes nearby sold for."),
