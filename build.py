@@ -163,6 +163,12 @@ def footer():
   <p class="demo">Photos: public domain, Wikimedia Commons.</p>
 </div></footer>'''
 
+def hero_preload(path):
+    # The hero photo is a CSS background, so the browser finds it late. Tell it early.
+    img = "skyline" if path == "/" else "frontrange"
+    return (f'<link rel="preload" as="image" href="/assets/{img}-s.webp" media="(max-width: 900px)" fetchpriority="high">'
+            f'<link rel="preload" as="image" href="/assets/{img}.webp" media="(min-width: 901px)" fetchpriority="high">\n')
+
 def head(title, desc, path, schema, extra=""):
     return f'''<!doctype html>
 <html lang="en"><head>
@@ -174,7 +180,7 @@ def head(title, desc, path, schema, extra=""):
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/skyline.webp">
 <meta name="theme-color" content="#0B1460">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='15' fill='%238C0F2C'/><rect y='17' width='32' height='15' fill='%2313208C'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{hero_preload(path)}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Oswald:wght@600&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/scrollcraft.css"><link rel="stylesheet" href="/site.css">
 {extra}<script type="application/ld+json">{json.dumps(schema)}</script>

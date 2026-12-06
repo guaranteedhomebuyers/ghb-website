@@ -306,3 +306,8 @@ fieldset.f { border: 0; padding: 0; margin: 0; }
 @media (max-width: 900px) {
   .aboutgrid--story .aboutphoto { position: static; order: -1; max-width: 320px; justify-self: start; }
 }
+/* Phones get the small hero photos (same files the preload hints point to). */
+@media (max-width: 900px) {
+  .hero__back { background-image: url(/assets/skyline-s.webp); }
+  .cityhero::before { background-image: url(/assets/frontrange-s.webp); }
+}
