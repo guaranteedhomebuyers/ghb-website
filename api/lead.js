@@ -72,6 +72,12 @@ module.exports = async function handler(req, res) {
         address1: lead.address,
         source: 'Website',
         tags: ['website lead'],
+        // Kevin's custom fields, so the alert email can show the answers.
+        customFields: [
+          { key: 'seller_situation', field_value: lead.situation || 'not given' },
+          { key: 'sell_timeline', field_value: lead.timeline || 'not given' },
+          { key: 'lead_page', field_value: lead.page },
+        ],
       }),
     });
     const data = await up.json().catch(() => ({}));
