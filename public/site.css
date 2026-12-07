@@ -299,13 +299,12 @@ fieldset.f { border: 0; padding: 0; margin: 0; }
 .steplist span { color: var(--sc-ink-soft); line-height: 1.6; }
 @media (max-width: 900px) { .aboutgrid { grid-template-columns: 1fr; } .steplist { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .steplist { grid-template-columns: 1fr; } }
-/* About: Kevin's story. Photo stays in view on desktop, sits under the heading on phones. */
+/* About: Kevin's story. Small photo at the end of the story (Kevin asked 2026-12-07). */
 .sec--story { padding-top: 0; }
-.aboutgrid--story { align-items: start; }
-.aboutgrid--story .aboutphoto { position: sticky; top: 110px; }
-@media (max-width: 900px) {
-  .aboutgrid--story .aboutphoto { position: static; order: -1; max-width: 320px; justify-self: start; }
-}
+.aboutgrid--story { grid-template-columns: 1fr; }
+.aboutgrid--story .aboutphoto { max-width: 260px; margin-top: 12px; justify-self: start; }
+.aboutmission p { font-size: 1.1rem; line-height: 1.7; color: var(--sc-ink-soft); max-width: 36em; margin: 0; }
+.aboutgrid--story .aboutphoto figcaption { text-align: left; }
 /* Phones get the small hero photos (same files the preload hints point to). */
 @media (max-width: 900px) {
   .hero__back { background-image: url(/assets/skyline-s.webp); }

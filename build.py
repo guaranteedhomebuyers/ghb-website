@@ -108,7 +108,7 @@ def bar(home=True):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="logo" href="/" aria-label="Guaranteed Home Buyers, home"><span class="l1">Guaranteed</span><span class="l2">Home Buyers</span></a>
-  <nav class="bar__links" aria-label="Main"><a href="/#how">How it works</a><a href="/colorado/">Cities we buy in</a><a href="/#situations">Situations</a><a href="/about/">About us</a></nav>
+  <nav class="bar__links" aria-label="Main"><a href="/#how">How it works</a><a href="/colorado/">Cities we buy in</a><a href="/#situations">Situations</a><a href="/about/">About</a></nav>
   <a class="bar__call" href="tel:{TEL}">{PHONE_SVG}<span class="num">{PHONE}</span></a>
   <a class="btn" href="{cta}">Get my cash offer</a>
 </header>'''
@@ -157,7 +157,7 @@ def footer():
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__grid">
     <div><strong>Guaranteed Home Buyers</strong><br>{STREET}, Denver, CO 80202<br><a href="tel:{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-    <div><a href="/about/">About us</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a></div>
+    <div><a href="/about/">About</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a></div>
   </div>
   <p>Backed by the Power of Equity Colorado Real Estate. © 2026 Guaranteed Home Buyers.</p>
   <p class="demo">Photos: public domain, Wikimedia Commons.</p>
@@ -415,7 +415,7 @@ STORY = [
     "Kevin understands the importance of education. After serving four years as an Infantry Medic in the United States Army National Guard, he earned a bachelor's degree in Exercise Science at Towson University in Maryland. He came back to Colorado and began his career as an educator, teaching middle and high school science and physical education. He coached several sports and was an Athletic Director at the middle school level. His advanced degree from the University of Denver, in Education Administration and Policy Studies, made him part of the administrative team as a middle and high school Dean of Students.",
     "He began his real estate career in 2016, and he is not your traditional buyer's or seller's agent. He mainly works with homeowners who want to sell an inherited, divorce, distressed or foreclosure property that is not listed on the Multiple Listing Service (MLS). He also helps investors find properties that sellers have not listed on the MLS, to fix and flip.",
     "Kevin is a certified Seller Representative Specialist (SRS) and applies its Code of Ethics and Standards to every transaction. His Short Sales and Foreclosure Resource (SFR) certification lets him guide homeowners through the foreclosure process.",
-    "With his years in education and in real estate, Kevin has the knowledge to give you the information you need to sell your property with confidence and peace of mind.",
+    "With his years in education and real estate, Kevin has the ability and knowledge to give you the information you need to sell your property with confidence and peace of mind.",
 ]
 TEAM_PHOTO = "assets/kevin.webp"   # Kevin's headshot from his Drive folder, shown only when the file exists
 
@@ -423,28 +423,27 @@ def about_page():
     schema = business([{"@type": "State", "name": "Colorado"}])
     photo = ""
     if (ROOT / TEAM_PHOTO).exists():
-        photo = f'<figure class="aboutphoto"><img src="/{TEAM_PHOTO}" alt="Kevin Green, owner of Guaranteed Home Buyers" width="588" height="588" loading="lazy"><figcaption>Kevin Green, owner</figcaption></figure>'
+        photo = f'<figure class="aboutphoto"><img src="/{TEAM_PHOTO}" alt="Kevin Green, Founder of Guaranteed Home Buyers" width="588" height="588" loading="lazy"><figcaption>Kevin Green, Founder</figcaption></figure>'
     story = ""
     if STORY:
-        story = '<section class="sec sec--story"><div class="wrap aboutgrid aboutgrid--story"><div><h2 class="h2">Meet Kevin Green</h2>' + "".join(f"<p>{esc(t)}</p>" for t in STORY) + f"</div>{photo}</div></section>"
+        story = '<section class="sec sec--story"><div class="wrap aboutgrid aboutgrid--story"><div><h2 class="h2">Meet Kevin</h2>' + "".join(f"<p>{esc(t)}</p>" for t in STORY) + f"{photo}</div></div></section>"
         photo = ""
     steps = [("Tell us about the house", f"Fill in the form or call {PHONE}."),
              ("We talk and walk the house", "We call you to hear about your situation. Then we walk through the house with you, look at its condition and check what similar homes nearby sold for."),
              ("You get a fair cash offer", "It's 100% your decision. No pressure, and no obligation."),
-             ("Close on your timeline", "With a clear title we can close in as little as 10 days. If there's a lien or another issue on the title, it can take longer.")]
+             ("Close on your timeline", "In most cases with a clear title, we can close in 10-days. If there are no encumbrances, it may take longer.")]
     steplist = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in steps)
     body = f'''<body class="plain">
 {bar(False)}
 <main id="main">
 <section class="cityhero"><div class="wrap" style="grid-template-columns:1fr">
-  <div><p class="crumbs"><a href="/">Home</a> / About us</p>
-  <h1>About Guaranteed Home Buyers</h1>
-  <p>We're locally owned and operated, with an office in downtown Denver. We buy houses all over Colorado and pay cash.</p></div>
+  <div><p class="crumbs"><a href="/">Home</a> / About</p>
+  <h1>About</h1>
+  <p>Guaranteed Home Buyers is locally owned and operated. We buy houses all over Colorado and pay cash! Our home-buying model is designed to bring you an offer that is honest and fair. Our core values center around honesty, efficiency, and delivering exceptional results. We take pride in bringing these same values to every client relationship.</p></div>
 </div></section>
 <section class="sec"><div class="wrap{' aboutgrid' if photo else ''}">
-  <div><h2 class="h2">An honest, fair offer</h2>
-  <p>We built the way we buy around one thing: an offer that's honest and fair. We care about integrity, about not wasting your time, and about getting you a good result.</p>
-  <p>We're professional home buyers, so we don't list your house. We buy it ourselves. After that we may fix it up and sell it again.</p></div>
+  <div class="aboutmission"><h2 class="h2">Mission</h2>
+  <p>Provide straightforward, practical solutions that make your home selling process smooth, fast, and stress-free. We work diligently to secure the best possible outcome for you in selling your home.</p></div>
   {photo}
 </div></section>
 {story}
@@ -453,12 +452,12 @@ def about_page():
   <ol class="steplist">{steplist}</ol>
 </div></section>
 <section class="close"><div class="wrap close__grid">
-  <div><h2 class="h2">Tell us about your house.</h2><p class="lead">Or call us at <a href="tel:{TEL}">{PHONE}</a>. Our office is at {STREET}, Denver.</p></div>
+  <div><h2 class="h2">Tell us about your house.</h2><p class="lead">Or call us at <a href="tel:{TEL}">{PHONE}</a>.</p></div>
   {offer_form()}
 </div>{footer()}</section>
 </main>
 {TAIL}'''
-    return head("About Us | Guaranteed Home Buyers, Colorado Cash Home Buyers",
+    return head("About | Guaranteed Home Buyers, Colorado Cash Home Buyers",
                 "Guaranteed Home Buyers is a locally owned cash home buyer in Denver. We buy houses all over Colorado with an honest, fair offer.",
                 "/about/", schema) + body
 
