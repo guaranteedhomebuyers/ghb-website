@@ -277,7 +277,7 @@ def home():
       <div class="rail__lead">
         <p class="kicker">How it works</p>
         <h2 class="h2">Four simple steps.</h2>
-        <p class="lead">A simple, dependable way to sell now and move forward.</p>
+        <p class="lead">A simple and dependable way to sell now with Guaranteed Home Buyers.</p>
       </div>
       <article class="step"><div class="step__n">1</div><h3>Tell us about the house</h3><p>Fill in the short form or call us. A few details are enough.</p></article>
       <article class="step"><div class="step__n">2</div><h3>Get your cash offer</h3><p>A clear offer within 24 hours. No obligation to say yes.</p></article>
