@@ -20,5 +20,6 @@ This repo is public. Never put a key, token or password in any file here.
 Public domain, from Wikimedia Commons:
 
 - `assets/skyline.webp`: "Denver Skyline (15242286069).jpg", USFWS Mountain-Prairie.
-- `assets/street.webp`: "Houses in the Third Street Residential District, Durango, Colorado", Carol M. Highsmith, Library of Congress.
+- `assets/house.webp`: Kevin's own photo of a house they bought (sent 2026-12-10), used in the "Life happens" section.
+- `assets/street.webp` (no longer on the home page): "Houses in the Third Street Residential District, Durango, Colorado", Carol M. Highsmith, Library of Congress.
 - `assets/frontrange.webp`: "Mountains viewed from Westminster.jpg", Nyttend.

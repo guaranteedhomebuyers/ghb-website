@@ -249,7 +249,7 @@ def home():
       <ul class="sit__list">{sits}</ul>
     </div>
     <figure class="sit__photo" data-sc-reveal="right" data-sc-reveal-at="0.05 0.45">
-      <img src="/assets/street-s.webp" srcset="/assets/street-s.webp 900w, /assets/street.webp 1920w" sizes="(max-width: 860px) 100vw, 50vw" width="1920" height="1280" loading="lazy" alt="A row of older Colorado houses with front lawns">
+      <img src="/assets/house-s.webp" srcset="/assets/house-s.webp 900w, /assets/house.webp 1920w" sizes="(max-width: 860px) 100vw, 50vw" width="1920" height="1536" loading="lazy" alt="A brick bungalow with a front porch and steps in Denver">
     </figure>
   </div>
 </section>
