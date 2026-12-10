@@ -159,7 +159,7 @@ def footer():
     <div><strong>Guaranteed Home Buyers</strong><br>{STREET}, Denver, CO 80202<br><a href="tel:{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
     <div><a href="/about/">About</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a></div>
   </div>
-  <p>Backed by the Power of Equity Colorado Real Estate. © 2026 Guaranteed Home Buyers.</p>
+  <p>Backed by the Power of Equity Colorado Real Estate. MLS # 55040229. © 2026 Guaranteed Home Buyers.</p>
   <p class="demo">Photos: public domain, Wikimedia Commons.</p>
 </div></footer>'''
 
