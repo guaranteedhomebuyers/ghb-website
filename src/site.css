@@ -154,9 +154,9 @@ a { color: inherit; }
 .rail__lead { flex: 0 0 min(440px, 80vw); }
 .step { flex: 0 0 min(360px, 78vw); background: var(--sc-surface); border-radius: var(--radius); padding: 30px 28px 34px; border: 1px solid var(--line);
   box-shadow: 0 22px 40px -28px rgba(18, 21, 48, .4); min-height: 300px; display: flex; flex-direction: column; }
-.step__n { font-family: var(--sign); font-size: 64px; line-height: 1; color: var(--navy); font-weight: 600; margin-bottom: auto; }
-.step h3 { font-family: var(--sc-font-display); font-size: 1.5rem; margin: 26px 0 8px; }
-.step p { color: var(--sc-ink-soft); line-height: 1.55; margin: 0; }
+.step__n { font-family: var(--sign); font-size: 64px; line-height: 1; color: var(--navy); font-weight: 600; margin-bottom: 40px; }
+.step h3 { font-family: var(--sc-font-display); font-size: 1.9rem; line-height: 1.2; margin: 0 0 10px; }
+.step p { color: var(--sc-ink-soft); font-size: 1.2rem; line-height: 1.5; margin: 0; }
 .step--last { background: var(--maroon); color: #fff; border: 0; }
 .step--last .step__n { color: #FFD36B; }
 .step--last p { color: rgba(255, 255, 255, .85); }
