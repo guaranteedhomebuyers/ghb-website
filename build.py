@@ -307,7 +307,7 @@ def home():
       <p class="kicker" style="color:#FFD36B">No obligation</p>
       <h2 class="h2">Take the stress out of selling your home.</h2>
       <p class="lead">Tell us about the house. Your cash offer comes within 24 hours, and you decide what happens next.</p>
-      <div class="close__call"><span>Rather talk?</span><a class="big" href="tel:{TEL}">{PHONE}</a><span>{STREET}, Denver, CO 80202</span></div>
+      <div class="close__call"><span>Rather talk?</span><a class="big" href="tel:{TEL}">{PHONE}</a></div>
     </div>
     {offer_form()}
   </div>
