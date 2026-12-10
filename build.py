@@ -293,7 +293,7 @@ def home():
       <div>
         <p class="kicker">Where we buy</p>
         <h2 class="h2">All over Colorado. Tap your town.</h2>
-        <p class="lead">From Fort Collins to Pueblo and out to Grand Junction. Every city has its own page.</p>
+        <p class="lead">Guaranteed Home Buyers buys homes in the Front Range from Fort Collins to Pueblo and from the Eastern Plains out to Grand Junction. Every city has its own page, tap on your city.</p>
         <ul class="chips">{chips}</ul>
       </div>
       {colorado_map()}
