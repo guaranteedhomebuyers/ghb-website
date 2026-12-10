@@ -1,13 +1,17 @@
 /* Guaranteed Home Buyers: lead form.
 
-   On submit the form posts the lead to /api/lead (api/lead.js, a Vercel
-   function). That function puts the lead into GoHighLevel, where Kevin gets
+   On submit the form posts the lead to LEAD_URL: for now the same lead
+   function (api/lead.js) running on Solumbra's Vercel as project ghb-lead,
+   because the keys cannot be set in this project's Vercel yet. To move it
+   home, add GHL_TOKEN and GHL_LOCATION_ID in this project's Vercel and set
+   LEAD_URL back to '/api/lead'. That function puts the lead into GoHighLevel, where Kevin gets
    his text and email alert. No key ever sits in this page.
    Spam guard: a hidden "website" field people never see, and the time the
    page was opened (bots submit in under a few seconds). */
 (function () {
   var PHONE = '(720) 352-0848', TEL = '+17203520848';
   var opened = Date.now();
+  var LEAD_URL = 'https://ghb-lead.vercel.app/api/lead';
   function val(form, name) {
     var el = form.elements[name];
     if (!el) return '';
@@ -39,7 +43,7 @@
       btn.disabled = true;
       var label = btn.textContent;
       btn.textContent = 'Sending...';
-      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+      fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
         .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
         .then(function () {
           var box = form.closest('.offer');
