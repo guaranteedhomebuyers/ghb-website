@@ -216,11 +216,11 @@ def home():
       <text x="160" y="240" text-anchor="middle" font-family="Public Sans, sans-serif" font-weight="700" font-size="16" fill="#121530">for cash</text></g>
   </g>
 </svg>'''
-    stamps = [("No repairs", "We buy the house the way it is.", .12),
-              ("No commissions", "Skip the listing and the agent fees.", .26),
-              ("Closing costs", "We cover them.", .40),
+    stamps = [("No repairs", "We buy the house as is.", .12),
+              ("No closing costs", "We cover them.", .26),
+              ("No commissions", "No real estate commissions or fees.", .40),
               ("Closing date", "You choose it.", .54)]
-    terms = "".join(f'<li class="term"><span class="term__label">{a}<small>{b}</small></span><span class="stamp" style="--at:{t}">{"Covered" if a=="Closing costs" else ("Yours to pick" if a=="Closing date" else "Included")}</span></li>' for a, b, t in stamps)
+    terms = "".join(f'<li class="term"><span class="term__label">{a}<small>{b}</small></span><span class="stamp" style="--at:{t}">{"Covered" if a=="No closing costs" else ("Yours to pick" if a=="Closing date" else "Included")}</span></li>' for a, b, t in stamps)
     body = f'''<body>
 <span data-sc-progress></span>
 {bar()}
@@ -244,8 +244,8 @@ def home():
   <div class="wrap sit">
     <div data-sc-in data-sc-stagger="70">
       <p class="kicker">Life happens</p>
-      <h2 class="h2">Some houses need to sell now.</h2>
-      <p class="lead">A life event can turn a home into a problem fast. Guaranteed Home Buyers is here to help, whatever shape the house is in.</p>
+      <h2 class="h2">Need to sell?</h2>
+      <p class="lead">A life event can happen at anytime. Guaranteed Home Buyers is here to buy your home no matter your situation.</p>
       <ul class="sit__list">{sits}</ul>
     </div>
     <figure class="sit__photo" data-sc-reveal="right" data-sc-reveal-at="0.05 0.45">
@@ -259,8 +259,8 @@ def home():
     <div class="peak__stage">
       <div class="peak__copy">
         <p class="kicker">Your offer</p>
-        <h2 class="h2">Every promise goes on paper.</h2>
-        <p>A clear cash offer with no obligation. Here is what is in it, every time.</p>
+        <h2 class="h2">No obligation.</h2>
+        <p>A straightforward cash offer.</p>
       </div>
       <div class="sheet" role="group" aria-label="What every cash offer includes">
         <div class="sheet__head"><p class="sheet__title">Cash offer</p><p class="sheet__meta">Guaranteed Home Buyers<br>Colorado</p></div>
