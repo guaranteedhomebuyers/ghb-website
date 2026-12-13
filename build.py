@@ -117,7 +117,8 @@ SITUATIONS = [("Divorce", "Sell the house and move on."),
               ("Inherited or probate house", "A house you never planned to own."),
               ("Facing foreclosure", "Sell fast, before it goes further."),
               ("Damaged or fire damage", "We buy it as is. No repairs."),
-              ("Too much clutter", "No repairs or prep needed.")]
+              ("Too much clutter", "No repairs or prep needed."),
+              ("Downsize", "Pay less taxes and put more towards your quality of life.")]
 
 def offer_form(title="Get my cash offer", city=None):
     opts = "".join(f"<option>{esc(s[0])}</option>" for s in SITUATIONS) + "<option>Something else</option>"
@@ -143,7 +144,7 @@ def offer_form(title="Get my cash offer", city=None):
     </div>
     <button class="btn" type="submit">Get my cash offer</button>
     <p class="err" role="alert"></p>
-    <p class="fine">No obligation. Your details go only to Guaranteed Home Buyers.</p>
+    <p class="fine">No obligation. Your details go only to Guaranteed Home Buyers and are not shared with third parties.</p>
   </form>
   <div class="done" aria-live="polite">
     <span class="stamp">Received</span>
@@ -431,7 +432,7 @@ def about_page():
     steps = [("Tell us about the house", f"Fill in the form or call {PHONE}."),
              ("We talk and walk the house", "We call you to hear about your situation. Then we walk through the house with you, look at its condition and check what similar homes nearby sold for."),
              ("You get a fair cash offer", "It's 100% your decision. No pressure, and no obligation."),
-             ("Close on your timeline", "In most cases with a clear title, we can close in 10-days. If there are no encumbrances, it may take longer.")]
+             ("Close on your timeline", "In most cases with a clear title, we can close in 10-days. If there are any encumbrances, it may take longer.")]
     steplist = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in steps)
     body = f'''<body class="plain">
 {bar(False)}
