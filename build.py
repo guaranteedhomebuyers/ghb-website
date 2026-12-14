@@ -474,43 +474,52 @@ def about_page():
 UPDATED = "December 14, 2026"
 
 PRIVACY = [
-    ("What we collect", [
-        "When you fill in our form, call us or text us, we collect your name, phone number, email, the property address and what you tell us about your situation and timeline. We also note which page of our website you used."]),
-    ("How we use it", [
-        "We use your details to contact you about selling your house, to make you an offer and to set up a time to see the property.",
-        "If you tick a text message box on our form, we also use your phone number to send you those texts. See Text messages below."]),
-    ("Who we share it with", [
-        "We do not sell or rent your personal information.",
-        "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt in data and consent will not be shared with any third parties.",
-        "We use a few service providers to run our business, like our customer database and our phone and text provider. They keep your details only to provide that service to us."]),
-    ("SMS and mobile information", [
-        "If you tick a text message box on our form, Guaranteed Home Buyers, LLC sends you text messages about your cash offer, appointments and your home sale, and, only if you tick the separate marketing box, marketing messages like news and special offers.",
-        "Message frequency varies. Message and data rates may apply. Reply STOP at any time to opt out, and HELP for help. Agreeing to texts is never required to get an offer.",
-        "We collect your mobile number and your text consent only to send you these messages. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt in data and consent; this information will not be shared with any third parties."]),
-    ("Your choices", [
-        f"You can ask us what details we have about you, or ask us to delete them. Email {EMAIL} or call {PHONE}."]),
+    ("Information we collect", [
+        "When you fill in our form, call us or text us, we collect your name, mobile phone number, email, the property address and what you tell us about your situation and timeline. We also note which page of our website you used and, if you tick a text message box, the date and time you gave consent."]),
+    ("How we use your information", [
+        "We use your information to contact you about selling your house, to make you a cash offer, to set up a time to see the property and to answer your questions.",
+        "If you agreed to get text messages, we also use your mobile number to send you those texts."]),
+    ("SMS opt in and text messages", [
+        "You opt in to text messages by ticking a text message box on the form at https://guaranteedhomebuyers.net. Both boxes are optional and not checked by default. One box is for texts about your cash offer, appointments and home sale. The other, separate box is for marketing texts like news and special offers.",
+        "Message frequency varies. Message and data rates may apply. You can opt out at any time by replying STOP, and get help by replying HELP. Agreeing to texts is never required to get an offer."]),
+    ("No sharing of SMS opt in data", [
+        "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt in data and consent will not be shared with any third parties. We do not sell or rent your personal information.",
+        "We only share your details with the service providers that run our business for us, like our customer database and our phone and text provider, and only so they can provide that service to us."]),
+    ("Cookies and tracking", [
+        "Our website does not use advertising or tracking cookies. Our website host and our font provider may record basic technical data, like your IP address and browser type, so they can deliver the pages to you."]),
+    ("Data security", [
+        "Your information is sent over an encrypted connection (HTTPS) and kept in our password protected customer database. Only our team can see it. No system is perfect, but we take reasonable steps to protect your information."]),
+    ("Your rights", [
+        f"You can unsubscribe from text messages at any time by replying STOP. You can ask us to see, update or delete the information we have about you by emailing {EMAIL} or calling {PHONE}."]),
     ("Contact us", [
         f"Guaranteed Home Buyers, LLC, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
 ]
 
 TERMS = [
-    ("Using this website", [
-        "This website is run by Guaranteed Home Buyers, LLC. It gives general information about how Guaranteed Home Buyers buys houses in Colorado. Asking for an offer puts you under no obligation. An offer is only final once it is in writing and signed by both sides."]),
-    ("SMS terms and conditions", [
+    ("SMS program description", [
         "Program name: Guaranteed Home Buyers text messages, sent by Guaranteed Home Buyers, LLC.",
-        "If you tick the first box on our form, we text you about your cash offer, appointments and your home sale. If you tick the second box, we may also text you marketing messages, like news and special offers. Each box is optional and separate. Agreeing to texts is never a condition of getting an offer or selling your house.",
-        "Message frequency varies. Message and data rates may apply.",
-        "Reply STOP to any message to opt out. You will get one text confirming you are opted out, and no more after that. Reply HELP for help, or call us at " + PHONE + ".",
-        "Carriers are not liable for delayed or undelivered messages.",
-        "You must be 18 or older to sign up for texts.",
-        "See our Privacy Policy at https://guaranteedhomebuyers.net/privacy/ for how we handle your details. We never share your mobile number or text consent with third parties for marketing."]),
+        "If you tick the first box on our form, we text you about your cash offer, appointments and your home sale. If you tick the second, separate box, we may also text you marketing messages, like news and special offers. Each box is optional. Agreeing to texts is never a condition of getting an offer or selling your house."]),
+    ("How to opt out (text STOP)", [
+        "You can cancel at any time. Text STOP to the number that texted you. You will get one text confirming you are opted out, and no more texts after that. To join again, tick the text box on our form again."]),
+    ("Support contact information", [
+        f"For help, text HELP to the number that texted you, call us at {PHONE} or email {EMAIL}."]),
+    ("Message and data rates", [
+        "Message and data rates may apply. Message frequency varies."]),
+    ("Carrier liability", [
+        "Carriers are not liable for delayed or undelivered messages."]),
+    ("Age restriction (18+)", [
+        "You must be 18 or older to sign up for text messages."]),
+    ("Privacy Policy", [
+        '<a href="/privacy/">Read our Privacy Policy</a> (https://guaranteedhomebuyers.net/privacy/) to see how we handle your information. We never share your mobile number or text consent with third parties for marketing.']),
+    ("Using this website", [
+        "This website is run by Guaranteed Home Buyers, LLC. It gives general information about how we buy houses in Colorado. Asking for an offer puts you under no obligation. An offer is only final once it is in writing and signed by both sides."]),
     ("Contact us", [
         f"Guaranteed Home Buyers, LLC, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
 ]
 
 def legal_page(path, title, h1, intro, sections):
     schema = business([{"@type": "State", "name": "Colorado"}])
-    secs = "".join(f'<h2>{esc(h)}</h2>' + "".join(f"<p>{esc(t)}</p>" for t in ps) for h, ps in sections)
+    secs = "".join(f'<h2>{esc(h)}</h2>' + "".join(f"<p>{t if t.startswith('<a ') else esc(t)}</p>" for t in ps) for h, ps in sections)
     body = f'''<body class="plain">
 {bar(False)}
 <main id="main">
