@@ -217,6 +217,16 @@ fieldset.f { border: 0; padding: 0; margin: 0; }
 .when input:focus-visible + span { outline: 3px solid #E0A400; outline-offset: 2px; }
 .offer .btn { width: 100%; margin-top: 18px; font-size: 17px; min-height: 54px; }
 .offer .fine { font-size: 13px; color: var(--sc-ink-soft); margin: 12px 0 0; line-height: 1.5; }
+.consent { display: grid; gap: 10px; margin: 18px 0 16px; font-size: 13px; line-height: 1.45; color: var(--sc-ink-soft); }
+.consent label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; cursor: pointer; }
+.consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--navy); cursor: pointer; }
+.consent p { margin: 0; }
+.consent a, .offer .fine a { color: var(--navy); }
+.legal { max-width: 760px; }
+.legal h2 { font-family: var(--sc-font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 36px 0 10px; }
+.legal h2:first-child { margin-top: 0; }
+.legal p { line-height: 1.65; margin: 0 0 12px; }
+.close--foot, .plain .close--foot { padding-top: 8px; }
 .err { color: var(--maroon); font-size: 13px; font-weight: 700; min-height: 0; }
 .done { display: none; text-align: left; }
 .offer.is-done form { display: none; }

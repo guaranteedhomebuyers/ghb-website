@@ -142,6 +142,11 @@ def offer_form(title="Get my cash offer", city=None):
         </div>
       </fieldset>
     </div>
+    <div class="consent">
+      <label><input type="checkbox" name="sms_offer" value="yes"><span>I agree to get text messages from Guaranteed Home Buyers about my cash offer, appointments and my home sale. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
+      <label><input type="checkbox" name="sms_marketing" value="yes"><span>I agree to get marketing text messages from Guaranteed Home Buyers, like news and special offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
+      <p>Both boxes are optional. You do not have to agree to get texts to get an offer. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
+    </div>
     <button class="btn" type="submit">Get my cash offer</button>
     <p class="err" role="alert"></p>
     <p class="fine">No obligation. Your details go only to Guaranteed Home Buyers and are not shared with third parties.</p>
@@ -158,7 +163,7 @@ def footer():
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__grid">
     <div><strong>Guaranteed Home Buyers</strong><br>{STREET}, Denver, CO 80202<br><a href="tel:{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-    <div><a href="/about/">About</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a></div>
+    <div><a href="/about/">About</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/terms/">Terms</a></div>
   </div>
   <p class="foot__line"><span>Backed by the Power of Equity Colorado Real Estate</span><span>MLS # 55040229</span><span>© 2026 Guaranteed Home Buyers</span></p>
   <p class="demo">Photos: public domain, Wikimedia Commons.</p>
@@ -462,6 +467,61 @@ def about_page():
                 "Guaranteed Home Buyers is a locally owned cash home buyer in Denver. We buy houses all over Colorado with an honest, fair offer.",
                 "/about/", schema) + body
 
+# ---------- privacy and terms ----------
+# Added 2026-12-14 for the A2P text registration (manual setup: the site form is the opt in).
+# Carriers check for: unticked optional SMS boxes, marketing separate from offer texts,
+# frequency + rates + STOP/HELP, and a privacy policy that says mobile data is never shared.
+UPDATED = "December 14, 2026"
+
+PRIVACY = [
+    ("What we collect", [
+        "When you fill in our form, call us or text us, we collect your name, phone number, email, the property address and what you tell us about your situation and timeline. We also note which page of our website you used."]),
+    ("How we use it", [
+        "We use your details to contact you about selling your house, to make you an offer and to set up a time to see the property.",
+        "If you tick a text message box on our form, we also use your phone number to send you those texts. See Text messages below."]),
+    ("Who we share it with", [
+        "We do not sell or rent your personal information.",
+        "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt in data and consent will not be shared with any third parties.",
+        "We use a few service providers to run our business, like our customer database and our phone and text provider. They keep your details only to provide that service to us."]),
+    ("Text messages", [
+        "If you agree to get texts from us, message frequency varies. Message and data rates may apply. Reply STOP at any time to stop getting texts, and HELP for help. Agreeing to texts is never required to get an offer."]),
+    ("Your choices", [
+        f"You can ask us what details we have about you, or ask us to delete them. Email {EMAIL} or call {PHONE}."]),
+    ("Contact us", [
+        f"Guaranteed Home Buyers, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
+]
+
+TERMS = [
+    ("Using this website", [
+        "This website gives general information about how Guaranteed Home Buyers buys houses in Colorado. Asking for an offer puts you under no obligation. An offer is only final once it is in writing and signed by both sides."]),
+    ("Text messages", [
+        "Program: Guaranteed Home Buyers text messages.",
+        "If you tick the first box on our form, we text you about your cash offer, appointments and your home sale. If you tick the second box, we may also text you marketing messages, like news and special offers. Each box is optional and separate. Agreeing to texts is never a condition of getting an offer or selling your house.",
+        "Message frequency varies. Message and data rates may apply.",
+        "Reply STOP to any message to opt out. You will get one text confirming you are opted out, and no more after that. Reply HELP for help, or call us at " + PHONE + ".",
+        "Carriers are not liable for delayed or undelivered messages.",
+        "See our Privacy Policy for how we handle your details. We never share your mobile number or text consent with third parties for marketing."]),
+    ("Contact us", [
+        f"Guaranteed Home Buyers, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
+]
+
+def legal_page(path, title, h1, intro, sections):
+    schema = business([{"@type": "State", "name": "Colorado"}])
+    secs = "".join(f'<h2>{esc(h)}</h2>' + "".join(f"<p>{esc(t)}</p>" for t in ps) for h, ps in sections)
+    body = f'''<body class="plain">
+{bar(False)}
+<main id="main">
+<section class="cityhero"><div class="wrap" style="grid-template-columns:1fr">
+  <div><p class="crumbs"><a href="/">Home</a> / {esc(h1)}</p>
+  <h1>{esc(h1)}</h1>
+  <p>{esc(intro)} Last updated {UPDATED}.</p></div>
+</div></section>
+<section class="sec"><div class="wrap legal">{secs}</div></section>
+<section class="close close--foot"><div class="wrap">{footer()}</div></section>
+</main>
+{TAIL}'''
+    return head(title, intro, path, schema) + body
+
 def main():
     OUT.mkdir(exist_ok=True)
     for item in OUT.iterdir():  # keep the Vercel link between builds
@@ -475,7 +535,9 @@ def main():
     (OUT / "index.html").write_text(home())
     (OUT / "colorado").mkdir(); (OUT / "colorado/index.html").write_text(index_page())
     (OUT / "about").mkdir(); (OUT / "about/index.html").write_text(about_page())
-    urls = ["/", "/about/", "/colorado/"]
+    (OUT / "privacy").mkdir(); (OUT / "privacy/index.html").write_text(legal_page("/privacy/", "Privacy Policy | Guaranteed Home Buyers", "Privacy Policy", "How Guaranteed Home Buyers collects, uses and protects your details.", PRIVACY))
+    (OUT / "terms").mkdir(); (OUT / "terms/index.html").write_text(legal_page("/terms/", "Terms | Guaranteed Home Buyers", "Terms", "The terms for using this website and for our text messages.", TERMS))
+    urls = ["/", "/about/", "/colorado/", "/privacy/", "/terms/"]
     for c in CITIES:
         d = OUT / slug(c[0]); d.mkdir()
         (d / "index.html").write_text(city_page(c))

@@ -37,7 +37,9 @@
       var lead = {
         name: val(form, 'name'), phone: val(form, 'phone'), email: val(form, 'email'),
         address: val(form, 'address'), situation: val(form, 'situation'), timeline: val(form, 'timeline'),
-        website: val(form, 'website'), page: location.pathname, ms: Date.now() - opened
+        website: val(form, 'website'), page: location.pathname, ms: Date.now() - opened,
+        sms_offer: !!(form.elements.sms_offer && form.elements.sms_offer.checked),
+        sms_marketing: !!(form.elements.sms_marketing && form.elements.sms_marketing.checked)
       };
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
