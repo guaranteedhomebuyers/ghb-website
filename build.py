@@ -483,26 +483,29 @@ PRIVACY = [
         "We do not sell or rent your personal information.",
         "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt in data and consent will not be shared with any third parties.",
         "We use a few service providers to run our business, like our customer database and our phone and text provider. They keep your details only to provide that service to us."]),
-    ("Text messages", [
-        "If you agree to get texts from us, message frequency varies. Message and data rates may apply. Reply STOP at any time to stop getting texts, and HELP for help. Agreeing to texts is never required to get an offer."]),
+    ("SMS and mobile information", [
+        "If you tick a text message box on our form, Guaranteed Home Buyers, LLC sends you text messages about your cash offer, appointments and your home sale, and, only if you tick the separate marketing box, marketing messages like news and special offers.",
+        "Message frequency varies. Message and data rates may apply. Reply STOP at any time to opt out, and HELP for help. Agreeing to texts is never required to get an offer.",
+        "We collect your mobile number and your text consent only to send you these messages. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt in data and consent; this information will not be shared with any third parties."]),
     ("Your choices", [
         f"You can ask us what details we have about you, or ask us to delete them. Email {EMAIL} or call {PHONE}."]),
     ("Contact us", [
-        f"Guaranteed Home Buyers, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
+        f"Guaranteed Home Buyers, LLC, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
 ]
 
 TERMS = [
     ("Using this website", [
-        "This website gives general information about how Guaranteed Home Buyers buys houses in Colorado. Asking for an offer puts you under no obligation. An offer is only final once it is in writing and signed by both sides."]),
-    ("Text messages", [
-        "Program: Guaranteed Home Buyers text messages.",
+        "This website is run by Guaranteed Home Buyers, LLC. It gives general information about how Guaranteed Home Buyers buys houses in Colorado. Asking for an offer puts you under no obligation. An offer is only final once it is in writing and signed by both sides."]),
+    ("SMS terms and conditions", [
+        "Program name: Guaranteed Home Buyers text messages, sent by Guaranteed Home Buyers, LLC.",
         "If you tick the first box on our form, we text you about your cash offer, appointments and your home sale. If you tick the second box, we may also text you marketing messages, like news and special offers. Each box is optional and separate. Agreeing to texts is never a condition of getting an offer or selling your house.",
         "Message frequency varies. Message and data rates may apply.",
         "Reply STOP to any message to opt out. You will get one text confirming you are opted out, and no more after that. Reply HELP for help, or call us at " + PHONE + ".",
         "Carriers are not liable for delayed or undelivered messages.",
-        "See our Privacy Policy for how we handle your details. We never share your mobile number or text consent with third parties for marketing."]),
+        "You must be 18 or older to sign up for texts.",
+        "See our Privacy Policy at https://guaranteedhomebuyers.net/privacy/ for how we handle your details. We never share your mobile number or text consent with third parties for marketing."]),
     ("Contact us", [
-        f"Guaranteed Home Buyers, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
+        f"Guaranteed Home Buyers, LLC, {STREET}, Denver, CO 80202. Phone {PHONE}. Email {EMAIL}."]),
 ]
 
 def legal_page(path, title, h1, intro, sections):
@@ -535,7 +538,7 @@ def main():
     (OUT / "index.html").write_text(home())
     (OUT / "colorado").mkdir(); (OUT / "colorado/index.html").write_text(index_page())
     (OUT / "about").mkdir(); (OUT / "about/index.html").write_text(about_page())
-    (OUT / "privacy").mkdir(); (OUT / "privacy/index.html").write_text(legal_page("/privacy/", "Privacy Policy | Guaranteed Home Buyers", "Privacy Policy", "How Guaranteed Home Buyers collects, uses and protects your details.", PRIVACY))
+    (OUT / "privacy").mkdir(); (OUT / "privacy/index.html").write_text(legal_page("/privacy/", "Privacy Policy | Guaranteed Home Buyers", "Privacy Policy", "How Guaranteed Home Buyers, LLC collects, uses and protects your details.", PRIVACY))
     (OUT / "terms").mkdir(); (OUT / "terms/index.html").write_text(legal_page("/terms/", "Terms | Guaranteed Home Buyers", "Terms", "The terms for using this website and for our text messages.", TERMS))
     urls = ["/", "/about/", "/colorado/", "/privacy/", "/terms/"]
     for c in CITIES:
