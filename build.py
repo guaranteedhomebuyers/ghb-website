@@ -145,7 +145,7 @@ def offer_form(title="Get my cash offer", city=None):
     <div class="consent">
       <label><input type="checkbox" name="sms_offer" value="yes"><span>I agree to get text messages from Guaranteed Home Buyers about my cash offer, appointments and my home sale. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
       <label><input type="checkbox" name="sms_marketing" value="yes"><span>I agree to get marketing text messages from Guaranteed Home Buyers, like news and special offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
-      <p>Both boxes are optional. You do not have to agree to get texts to get an offer. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
+      <p>Both boxes are optional. You do not have to agree to get texts to get an offer. See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-service/">Terms of Service</a>.</p>
     </div>
     <button class="btn" type="submit">Get my cash offer</button>
     <p class="err" role="alert"></p>
@@ -163,7 +163,7 @@ def footer():
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__grid">
     <div><strong>Guaranteed Home Buyers</strong><br>{STREET}, Denver, CO 80202<br><a href="tel:{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-    <div><a href="/about/">About</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/terms/">Terms</a></div>
+    <div><a href="/about/">About</a><br><a href="/colorado/">Cities we buy in</a><br><a href="/#how">How it works</a><br><a href="/#offer">Get my cash offer</a><br><a href="/privacy-policy/">Privacy Policy</a><br><a href="/terms-of-service/">Terms of Service</a></div>
   </div>
   <p class="foot__line"><span>Backed by the Power of Equity Colorado Real Estate</span><span>MLS # 55040229</span><span>© 2026 Guaranteed Home Buyers</span></p>
   <p class="demo">Photos: public domain, Wikimedia Commons.</p>
@@ -510,7 +510,7 @@ TERMS = [
     ("Age restriction (18+)", [
         "You must be 18 or older to sign up for text messages."]),
     ("Privacy Policy", [
-        '<a href="/privacy/">Read our Privacy Policy</a> (https://guaranteedhomebuyers.net/privacy/) to see how we handle your information. We never share your mobile number or text consent with third parties for marketing.']),
+        '<a href="/privacy-policy/">Read our Privacy Policy</a> (https://guaranteedhomebuyers.net/privacy-policy/) to see how we handle your information. We never share your mobile number or text consent with third parties for marketing.']),
     ("Using this website", [
         "This website is run by Guaranteed Home Buyers, LLC. It gives general information about how we buy houses in Colorado. Asking for an offer puts you under no obligation. An offer is only final once it is in writing and signed by both sides."]),
     ("Contact us", [
@@ -547,9 +547,9 @@ def main():
     (OUT / "index.html").write_text(home())
     (OUT / "colorado").mkdir(); (OUT / "colorado/index.html").write_text(index_page())
     (OUT / "about").mkdir(); (OUT / "about/index.html").write_text(about_page())
-    (OUT / "privacy").mkdir(); (OUT / "privacy/index.html").write_text(legal_page("/privacy/", "Privacy Policy | Guaranteed Home Buyers", "Privacy Policy", "How Guaranteed Home Buyers, LLC collects, uses and protects your details.", PRIVACY))
-    (OUT / "terms").mkdir(); (OUT / "terms/index.html").write_text(legal_page("/terms/", "Terms | Guaranteed Home Buyers", "Terms", "The terms for using this website and for our text messages.", TERMS))
-    urls = ["/", "/about/", "/colorado/", "/privacy/", "/terms/"]
+    (OUT / "privacy-policy").mkdir(); (OUT / "privacy-policy/index.html").write_text(legal_page("/privacy-policy/", "Privacy Policy | Guaranteed Home Buyers", "Privacy Policy", "How Guaranteed Home Buyers, LLC collects, uses and protects your details.", PRIVACY))
+    (OUT / "terms-of-service").mkdir(); (OUT / "terms-of-service/index.html").write_text(legal_page("/terms-of-service/", "Terms of Service | Guaranteed Home Buyers", "Terms of Service", "The terms of service for this website and for our SMS text messages.", TERMS))
+    urls = ["/", "/about/", "/colorado/", "/privacy-policy/", "/terms-of-service/"]
     for c in CITIES:
         d = OUT / slug(c[0]); d.mkdir()
         (d / "index.html").write_text(city_page(c))
