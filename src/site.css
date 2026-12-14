@@ -226,7 +226,7 @@ fieldset.f { border: 0; padding: 0; margin: 0; }
 .legal h2 { font-family: var(--sc-font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 36px 0 10px; }
 .legal h2:first-child { margin-top: 0; }
 .legal p { line-height: 1.65; margin: 0 0 12px; }
-.close--foot, .plain .close--foot { padding-top: 8px; }
+.plain .close.close--foot { padding-top: 8px; }
 .err { color: var(--maroon); font-size: 13px; font-weight: 700; min-height: 0; }
 .done { display: none; text-align: left; }
 .offer.is-done form { display: none; }
